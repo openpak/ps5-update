@@ -1,0 +1,18 @@
+[Unit]
+Description=OpenPak PS5 firmware update server (ps5-update): answers "no update" for *.ps5.update.playstation.net
+
+[Container]
+ContainerName=openpak-ps5-update
+Image=ghcr.io/openpak/ps5-update:latest
+AutoUpdate=registry
+Network=openpak.network
+# IP= is assigned with pin-ips.sh --apply on the box.
+# Traefik routes Host(pc.ps5.update.playstation.net) and the other *.ps5.update hosts to :8080.
+Environment=PS5_ADDR=:8080
+Environment=PS5_UPDATE_VERSION=13.60
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target

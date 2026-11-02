@@ -1,0 +1,6 @@
+.env
+/ps5-update
+/dist
+*.log
+next-session.md
+NEXT-SESSION.md
